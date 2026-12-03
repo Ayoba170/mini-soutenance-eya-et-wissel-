@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMate — Organise tes études</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>Study<span class="brand-light">Mate</span></span></a>
+      <div class="side-label">ESPACE ÉTUDIANT</div>
+      <a class="nav-item active" href="#overview"><span>▦</span> Tableau de bord</a>
+      <a class="nav-item" href="#tasks"><span>✓</span> Mes tâches</a>
+      <a class="nav-item" href="#subjects"><span>▤</span> Mes matières</a>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><div class="tip-icon">✦</div><b>Petit conseil</b><p>Découpe tes révisions en petites sessions pour rester régulier.</p></div>
+        <div class="profile"><div class="avatar">É</div><div><b>Espace étudiant</b><small>Mon organisation</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">TON ESPACE DE TRAVAIL</div><h1>Bonjour, étudiant ! <span>✦</span></h1><p class="muted">Prêt à avancer vers tes objectifs ?</p></div>
+        <div class="today-pill" id="today"></div>
+      </header>
+
+      <section class="stats-grid" id="overview">
+        <article class="stat-card"><div class="stat-top"><span>Matières</span><span class="stat-icon purple">▤</span></div><strong id="subject-count">0</strong><small>matières enregistrées</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Tâches</span><span class="stat-icon blue">✓</span></div><strong id="task-count">0</strong><small>à suivre au total</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Terminées</span><span class="stat-icon green">↗</span></div><strong id="done-count">0</strong><small>bravo pour tes efforts</small></article>
+        <article class="stat-card progress-card"><div class="stat-top"><span>Progression</span><span class="stat-icon orange">◎</span></div><strong id="progress-value">0%</strong><div class="progress-track"><div id="progress-bar"></div></div></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel tasks-panel" id="tasks">
+          <div class="panel-heading"><div><div class="eyebrow">RESTE ORGANISÉ</div><h2>Mes tâches</h2></div><button class="primary-btn" id="open-task">＋ Ajouter une tâche</button></div>
+          <div class="task-filters"><span class="filter-label">À faire et à terminer</span><span class="tiny-tag">Mes objectifs</span></div>
+          <div id="task-list" class="task-list"><div class="empty-state">Aucune tâche pour le moment. Ajoute ton premier objectif !</div></div>
+        </section>
+
+        <div class="right-column">
+          <section class="panel" id="subjects">
+            <div class="panel-heading"><div><div class="eyebrow">TON PROGRAMME</div><h2>Mes matières</h2></div><button class="icon-btn" id="open-subject" aria-label="Ajouter une matière">＋</button></div>
+            <form id="subject-form" class="inline-form"><input id="subject-name" placeholder="Ex. : Programmation Python" maxlength="45" required><button class="primary-btn compact">Ajouter</button></form>
+            <div id="subject-list" class="subject-list"><div class="empty-state">Aucune matière ajoutée.</div></div>
+          </section>
+          <section class="panel weather-panel">
+            <div class="panel-heading"><div><div class="eyebrow">INFORMATIONS LOCALES</div><h2>Météo</h2></div><span class="weather-symbol">☀</span></div>
+            <form id="weather-form" class="weather-form"><input id="city-input" value="Tunis" aria-label="Ville"><button class="icon-btn" aria-label="Chercher la météo">→</button></form>
+            <div id="weather-result" class="weather-result"><span class="muted">Recherche des conditions météo…</span></div>
+            <small class="source-note">Données fournies par Open-Meteo</small>
+          </section>
+        </div>
+      </div>
+      <footer>StudyMate <span>•</span> Organise tes études, réussis tes objectifs.</footer>
+    </main>
+  </div>
+
+  <dialog id="task-dialog" class="modal">
+    <form id="task-form" method="dialog">
+      <div class="modal-heading"><div><div class="eyebrow">NOUVEL OBJECTIF</div><h2>Ajouter une tâche</h2></div><button type="button" class="close-btn" data-close="task-dialog">×</button></div>
+      <label for="task-title">Titre de la tâche</label><input id="task-title" maxlength="100" placeholder="Ex. : Réviser les fonctions Python" required>
+      <label for="task-subject">Matière</label><select id="task-subject"><option value="">Sans matière</option></select>
+      <div class="form-row"><div><label for="task-date">Date limite</label><input id="task-date" type="date"></div><div><label for="task-priority">Priorité</label><select id="task-priority"><option>Normale</option><option>Haute</option><option>Basse</option></select></div></div>
+      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="task-dialog">Annuler</button><button class="primary-btn">Enregistrer</button></div>
+    </form>
+  </dialog>
+<div class="chat-heading"><small id="sadiki-status">Assistant éducatif StudyMate</small></div><button id="sadiki-close" class="chat-close">×</button></div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-suggestions"><button type="button" data-prompt="Explique-moi les fonctions en Python avec un exemple.">Python</button><button type="button" data-prompt="Aide-moi à organiser mes révisions.">Révisions</button></div>
+      <form id="sadiki-form" class="chat-form"><input id="sadiki-input" maxlength="1000" placeholder="Écris ta question…" required><button id="sadiki-send">➤</button></form>
+      <div class="chat-disclaimer">Les réponses IA peuvent contenir des erreurs. Vérifie les informations importantes.</div>
+    </div>
+  </section>
+\n  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyMate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Contenu de StudyMate -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyMate</title>
+
+    <!-- Fichier CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- Contenu principal de StudyMate -->
+        <main>
+            <h1>Bienvenue sur StudyMate</h1>
+            <p>Votre plateforme pour organiser vos études.</p>
+        </main>
+
+        <!-- Fenêtre d'ajout d'une tâche -->
+        <dialog id="task-dialog" class="modal">
+
+            <form id="task-form" method="dialog">
+
+                <div class="modal-heading">
+                    <div class="eyebrow">NOUVEL OBJECTIF</div>
+                    <h2>Ajouter une tâche</h2>
+                </div>
+
+                <label for="task-title">Titre de la tâche</label>
+                <input
+                    id="task-title"
+                    maxlength="100"
+                    placeholder="Ex. Réviser les fonctions Python"
+                    required
+                >
+
+                <label for="task-subject">Matière</label>
+                <select id="task-subject">
+                    <option value="">Sans matière</option>
+                    <option value="Python">Python</option>
+                    <option value="Mathématiques">Mathématiques</option>
+                    <option value="Réseaux">Réseaux</option>
+                </select>
+
+                <div class="form-row">
+
+                    <div>
+                        <label for="task-date">Date limite</label>
+                        <input id="task-date" type="date">
+                    </div>
+
+                    <div>
+                        <label for="task-priority">Priorité</label>
+                        <select id="task-priority">
+                            <option>Normale</option>
+                            <option>Haute</option>+++
+                            <option>Basse</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button"
+                            class="secondary-btn"
+                            data-close="task-dialog">
+                        Annuler
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Ajouter
+                    </button>
+                </div>
+
+            </form>
+        </dialog>
+
+        <!-- Zone de notification -->
+        <div id="toast" class="toast" role="status"></div>
+
+    </div>
+
+    <!-- Fichier JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
